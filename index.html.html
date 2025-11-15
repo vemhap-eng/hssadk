@@ -1,0 +1,3714 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حصادك - تطبيق الادخار الشامل</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .app-container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+            min-height: 90vh;
+            position: relative;
+            padding-bottom: 70px;
+        }
+
+        /* شريط اختيار الفئة */
+        .category-bar {
+            display: flex;
+            background: #f8f9fa;
+            padding: 10px;
+            justify-content: space-around;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .category-btn {
+            background: transparent;
+            color: #7f8c8d;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            flex: 1;
+            margin: 0 5px;
+        }
+
+        .category-btn.active {
+            color: white;
+        }
+
+        .category-btn.individual.active {
+            background: #2ecc71;
+        }
+
+        .category-btn.business.active {
+            background: #3498db;
+        }
+
+        .category-btn.retirement.active {
+            background: #e74c3c;
+        }
+
+        /* قسم التحديات */
+        .challenge-section {
+            padding: 20px;
+        }
+
+        .create-challenge-btn {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 20px;
+            width: 100%;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .group-challenge-card {
+            background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .challenge-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .challenge-description {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+
+        .challenge-stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 15px 0;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        .join-challenge-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .group-garden {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        .garden-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        .friends-plants {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .friend-plant-card {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .friend-plant-avatar {
+            width: 50px;
+            height: 50px;
+            background: #3498db;
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        .friend-plant-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #2c3e50;
+        }
+
+        .friend-plant-level {
+            font-size: 12px;
+            color: #7f8c8d;
+        }
+
+        /* النباتات البسيطة */
+        .simple-plant {
+            position: relative;
+            margin: 15px auto;
+            width: 60px;
+            height: 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        .plant-pot {
+            width: 30px;
+            height: 15px;
+            background: #8B4513;
+            border-radius: 2px 2px 4px 4px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .plant-stem {
+            width: 3px;
+            height: var(--stem-height, 25px);
+            background: #27ae60;
+            border-radius: 1px;
+            margin-bottom: -1px;
+            position: relative;
+            z-index: 1;
+            transition: height 0.5s ease;
+        }
+
+        .single-leaf {
+            position: absolute;
+            width: 12px;
+            height: 8px;
+            background: #2ecc71;
+            border-radius: 50% 50% 50% 0;
+            top: calc(100% - var(--stem-height, 25px) - 15px);
+            right: 50%;
+            transform: translateX(50%) rotate(-15deg);
+        }
+
+        .double-leaves {
+            position: absolute;
+            top: calc(100% - var(--stem-height, 25px) - 15px);
+            width: 100%;
+            height: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .double-leaf {
+            width: 10px;
+            height: 7px;
+            background: #2ecc71;
+            border-radius: 50% 50% 50% 0;
+        }
+
+        .double-leaf:first-child {
+            transform: rotate(-20deg);
+        }
+
+        .double-leaf:last-child {
+            transform: rotate(20deg) scaleX(-1);
+        }
+
+        .plant-progress {
+            width: 100%;
+            height: 4px;
+            background: #e0e0e0;
+            border-radius: 2px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+
+        .plant-progress-fill {
+            height: 100%;
+            background: #2ecc71;
+            border-radius: 2px;
+            width: var(--progress-width, 0%);
+        }
+
+        /* التنقل */
+        .bottom-nav {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 40px);
+            max-width: 400px;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 15px 0;
+            border-radius: 20px;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-item {
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+        }
+
+        .nav-item.active {
+            transform: translateY(-5px);
+        }
+
+        .nav-item.individual.active { color: #2ecc71; }
+        .nav-item.business.active { color: #3498db; }
+        .nav-item.retirement.active { color: #e74c3c; }
+
+        .nav-icon {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        /* أقسام التنقل الفرعية */
+        .nav-section {
+            display: none;
+        }
+
+        .nav-section.active {
+            display: block;
+        }
+
+        /* شريط التحية */
+        .welcome-header {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .welcome-header h2 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .welcome-header p {
+            opacity: 0.9;
+        }
+
+        /* تصميمات مشتركة */
+        .savings-display {
+            padding: 12px 20px;
+            border-radius: 25px;
+            margin-bottom: 20px;
+            display: inline-block;
+            border: 2px solid;
+        }
+
+        .savings-display.individual {
+            background: rgba(46, 204, 113, 0.1);
+            border-color: rgba(46, 204, 113, 0.2);
+        }
+
+        .savings-display.business {
+            background: rgba(52, 152, 219, 0.1);
+            border-color: rgba(52, 152, 219, 0.2);
+        }
+
+        .savings-display.retirement {
+            background: rgba(231, 76, 60, 0.1);
+            border-color: rgba(231, 76, 60, 0.2);
+        }
+
+        .savings-amount {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .savings-amount.individual { color: #2ecc71; }
+        .savings-amount.business { color: #3498db; }
+        .savings-amount.retirement { color: #e74c3c; }
+
+        .savings-label {
+            font-size: 12px;
+            color: #7f8c8d;
+        }
+
+        .image-container {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 20px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            border-radius: 20px;
+            border: 2px dashed;
+            overflow: hidden;
+            font-size: 60px;
+        }
+
+        .image-container.individual { border-color: rgba(46, 204, 113, 0.3); }
+        .image-container.business { border-color: rgba(52, 152, 219, 0.3); }
+        .image-container.retirement { border-color: rgba(231, 76, 60, 0.3); }
+
+        .progress-bar {
+            width: 80%;
+            height: 8px;
+            border-radius: 10px;
+            margin: 15px auto;
+            overflow: hidden;
+        }
+
+        .progress-bar.individual { background: rgba(46, 204, 113, 0.2); }
+        .progress-bar.business { background: rgba(52, 152, 219, 0.2); }
+        .progress-bar.retirement { background: rgba(231, 76, 60, 0.2); }
+
+        .progress {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .progress.individual { background: #2ecc71; }
+        .progress.business { background: #3498db; }
+        .progress.retirement { background: #e74c3c; }
+
+        .water-btn {
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .water-btn.individual { background: #2ecc71; }
+        .water-btn.business { background: #3498db; }
+        .water-btn.retirement { background: #e74c3c; }
+
+        /* محفظتي */
+        .wallet-section {
+            padding: 20px;
+            background: white;
+        }
+
+        .wallet-card {
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+        }
+
+        .wallet-card.individual { background: linear-gradient(135deg, #2ecc71, #27ae60); }
+        .wallet-card.business { background: linear-gradient(135deg, #3498db, #2980b9); }
+        .wallet-card.retirement { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+
+        .wallet-balance {
+            font-size: 28px;
+            font-weight: 600;
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        .wallet-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .wallet-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        /* قسم إدارة الرواتب */
+        .salary-management {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border-right: 4px solid #3498db;
+        }
+
+        .salary-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .salary-action-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .employees-list {
+            margin-top: 20px;
+        }
+
+        .employee-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        /* قسم التقاعد */
+        .retirement-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            border-right: 4px solid #e74c3c;
+        }
+
+        .stat-number {
+            font-size: 24px;
+            font-weight: 600;
+            color: #e74c3c;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #7f8c8d;
+            margin-top: 5px;
+        }
+
+        .investment-options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .investment-card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            border-right: 4px solid #e74c3c;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .budget-categories {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .budget-category {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            border-right: 4px solid #e74c3c;
+        }
+
+        .budget-progress {
+            width: 100%;
+            height: 6px;
+            background: #e0e0e0;
+            border-radius: 3px;
+            margin: 8px 0;
+            overflow: hidden;
+        }
+
+        .budget-progress-bar {
+            height: 100%;
+            background: #e74c3c;
+            border-radius: 3px;
+        }
+
+        /* تصميمات الملف الشخصي */
+        .profile-header {
+            padding: 20px;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .profile-name {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .profile-level {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .profile-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            padding: 20px;
+            background: white;
+        }
+
+        .profile-stat {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .profile-stat-number {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .profile-stat-label {
+            font-size: 12px;
+            color: #7f8c8d;
+        }
+
+        .settings-section {
+            padding: 20px;
+            background: white;
+        }
+
+        .settings-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        .settings-list {
+            background: #f8f9fa;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .settings-item {
+            padding: 15px 20px;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .settings-item:last-child {
+            border-bottom: none;
+        }
+
+        .settings-item:hover {
+            background: #e9ecef;
+        }
+
+        .settings-item i {
+            color: #7f8c8d;
+        }
+
+        /* تصميمات قسم الأهداف */
+        .goals-section {
+            padding: 20px;
+            background: white;
+            margin-top: 10px;
+        }
+
+        .goals-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #2c3e50;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .add-goal-btn {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 15px;
+            width: 100%;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .add-goal-btn.business {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+        }
+
+        .add-goal-btn.retirement {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+
+        .goal-card {
+            background: white;
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-right: 4px solid #2ecc71;
+        }
+
+        .goal-card.business {
+            border-right-color: #3498db;
+        }
+
+        .goal-card.retirement {
+            border-right-color: #e74c3c;
+        }
+
+        .goal-name {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #2c3e50;
+        }
+
+        .goal-progress {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 6px;
+        }
+
+        .goal-percentage {
+            font-weight: 600;
+            color: #2ecc71;
+            font-size: 14px;
+        }
+
+        .goal-percentage.business {
+            color: #3498db;
+        }
+
+        .goal-percentage.retirement {
+            color: #e74c3c;
+        }
+
+        .goal-days {
+            font-size: 11px;
+            color: #7f8c8d;
+        }
+
+        .goal-progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #e0e0e0;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .goal-progress-fill {
+            height: 100%;
+            background: #2ecc71;
+            border-radius: 3px;
+        }
+
+        .goal-progress-fill.business {
+            background: #3498db;
+        }
+
+        .goal-progress-fill.retirement {
+            background: #e74c3c;
+        }
+
+        /* قسم الاستثمار للأفراد */
+        .investment-section {
+            padding: 20px;
+            background: white;
+        }
+
+        .investment-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .investment-subtitle {
+            font-size: 16px;
+            color: #7f8c8d;
+            margin-bottom: 20px;
+        }
+
+        .accordion {
+            margin-bottom: 15px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .accordion-header {
+            background: #f8f9fa;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-right: 4px solid #2ecc71;
+        }
+
+        .accordion-header:hover {
+            background: #e9ecef;
+        }
+
+        .accordion-header.active {
+            background: #2ecc71;
+            color: white;
+        }
+
+        .accordion-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+
+        .accordion-icon {
+            font-size: 20px;
+        }
+
+        .accordion-arrow {
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-header.active .accordion-arrow {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            background: white;
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-content.active {
+            padding: 20px;
+            max-height: 500px;
+        }
+
+        .investment-option {
+            display: flex;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #f8f9fa;
+        }
+
+        .investment-option:last-child {
+            border-bottom: none;
+        }
+
+        .option-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 15px;
+            font-size: 18px;
+            background: rgba(46, 204, 113, 0.1);
+            color: #2ecc71;
+        }
+
+        .option-info {
+            flex: 1;
+        }
+
+        .option-name {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 4px;
+        }
+
+        .option-description {
+            font-size: 12px;
+            color: #7f8c8d;
+        }
+
+        .option-return {
+            font-weight: 600;
+            color: #2ecc71;
+            font-size: 14px;
+        }
+
+        /* قسم الإنفاق في الرئيسية */
+        .spending-accordion {
+            margin: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .spending-accordion-header {
+            background: #f8f9fa;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-right: 4px solid #2ecc71;
+        }
+
+        .spending-accordion-header:hover {
+            background: #e9ecef;
+        }
+
+        .spending-accordion-header.active {
+            background: #2ecc71;
+            color: white;
+        }
+
+        .spending-accordion-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+
+        .spending-accordion-icon {
+            font-size: 20px;
+        }
+
+        .spending-accordion-arrow {
+            transition: transform 0.3s ease;
+        }
+
+        .spending-accordion-header.active .spending-accordion-arrow {
+            transform: rotate(180deg);
+        }
+
+        .spending-accordion-content {
+            background: white;
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .spending-accordion-content.active {
+            padding: 20px;
+            max-height: 600px;
+        }
+
+        .spending-actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .spending-action-btn {
+            flex: 1;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .spending-action-btn.income {
+            background: #2ecc71;
+            color: white;
+        }
+
+        .spending-action-btn.expense {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .spending-divider {
+            height: 1px;
+            background: #e9ecef;
+            margin: 20px 0;
+        }
+
+        .spending-category {
+            display: flex;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #f8f9fa;
+        }
+
+        .spending-category:last-child {
+            border-bottom: none;
+        }
+
+        .category-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 15px;
+            font-size: 18px;
+        }
+
+        .category-icon.rent { background: rgba(52, 152, 219, 0.1); color: #3498db; }
+        .category-icon.food { background: rgba(46, 204, 113, 0.1); color: #2ecc71; }
+        .category-icon.transport { background: rgba(241, 196, 15, 0.1); color: #f39c12; }
+        .category-icon.entertainment { background: rgba(155, 89, 182, 0.1); color: #9b59b6; }
+
+        .category-info {
+            flex: 1;
+        }
+
+        .category-name {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 4px;
+        }
+
+        .category-description {
+            font-size: 12px;
+            color: #7f8c8d;
+        }
+
+        .category-amount {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        /* أكورديون وعاء الزكاة */
+        .zakat-vessel-accordion {
+            margin: 15px 0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .zakat-vessel-accordion-header {
+            background: #f8f9fa;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-right: 4px solid #3498db;
+        }
+
+        .zakat-vessel-accordion-header:hover {
+            background: #e9ecef;
+        }
+
+        .zakat-vessel-accordion-header.active {
+            background: #3498db;
+            color: white;
+        }
+
+        .zakat-vessel-accordion-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+
+        .zakat-vessel-accordion-icon {
+            font-size: 20px;
+        }
+
+        .zakat-vessel-accordion-arrow {
+            transition: transform 0.3s ease;
+        }
+
+        .zakat-vessel-accordion-header.active .zakat-vessel-accordion-arrow {
+            transform: rotate(180deg);
+        }
+
+        .zakat-vessel-accordion-content {
+            background: white;
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .zakat-vessel-accordion-content.active {
+            padding: 20px;
+            max-height: 800px;
+        }
+
+        /* أكورديون حاسبة الزكاة */
+        .zakat-calculator-accordion {
+            margin: 15px 0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .zakat-calculator-accordion-header {
+            background: #f8f9fa;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-right: 4px solid #3498db;
+        }
+
+        .zakat-calculator-accordion-header:hover {
+            background: #e9ecef;
+        }
+
+        .zakat-calculator-accordion-header.active {
+            background: #3498db;
+            color: white;
+        }
+
+        .zakat-calculator-accordion-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+
+        .zakat-calculator-accordion-icon {
+            font-size: 20px;
+        }
+
+        .zakat-calculator-accordion-arrow {
+            transition: transform 0.3s ease;
+        }
+
+        .zakat-calculator-accordion-header.active .zakat-calculator-accordion-arrow {
+            transform: rotate(180deg);
+        }
+
+        .zakat-calculator-accordion-content {
+            background: white;
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .zakat-calculator-accordion-content.active {
+            padding: 20px;
+            max-height: 800px;
+        }
+
+        /* أقسام الفئات */
+        .category-section {
+            display: none;
+        }
+        .category-section.active {
+            display: block;
+        }
+
+        /* تصميمات النافذة المنبثقة */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            width: 100%;
+            max-width: 350px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .modal-btn.cancel {
+            background: #f8f9fa;
+            color: #7f8c8d;
+        }
+
+        .modal-btn.save {
+            background: #2ecc71;
+            color: white;
+        }
+
+        .modal-btn.save.business {
+            background: #3498db;
+        }
+
+        .modal-btn.save.retirement {
+            background: #e74c3c;
+        }
+
+        /* تصميمات قسم المكافآت */
+        .rewards-section {
+            padding: 20px;
+            background: white;
+        }
+
+        .rewards-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #2c3e50;
+            text-align: center;
+        }
+
+        .rewards-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .reward-card {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reward-card.earned {
+            border-color: #2ecc71;
+            background: rgba(46, 204, 113, 0.05);
+        }
+
+        .reward-card.locked {
+            opacity: 0.6;
+            background: #f8f9fa;
+        }
+
+        .reward-card.earned::before {
+            content: "✓";
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            background: #2ecc71;
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .reward-card.locked::before {
+            content: "🔒";
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            background: #95a5a6;
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+        }
+
+        .reward-icon {
+            font-size: 30px;
+            margin-bottom: 10px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .reward-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #2c3e50;
+        }
+
+        .reward-desc {
+            font-size: 12px;
+            color: #7f8c8d;
+            margin-bottom: 8px;
+        }
+
+        .reward-progress {
+            width: 100%;
+            height: 6px;
+            background: #e0e0e0;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .reward-progress-fill {
+            height: 100%;
+            background: #2ecc71;
+            border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+
+        .progress-info {
+            font-size: 10px;
+            color: #7f8c8d;
+            margin-top: 5px;
+        }
+
+        .rewards-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .user-level {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .user-level.business {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+        }
+
+        .user-level.retirement {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+
+        .level-progress {
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .level-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .level-bar {
+            width: 100%;
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+
+        .level-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            border-radius: 5px;
+            transition: width 0.5s ease;
+        }
+
+        .level-fill.business {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+        }
+
+        .level-fill.retirement {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+
+        .level-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #7f8c8d;
+        }
+
+        /* زر إضافة ميزانية جديدة */
+        .add-budget-btn {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 15px;
+            width: 100%;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        /* حاسبة الزكاة */
+        .zakat-calculator {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border-right: 4px solid #3498db;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .zakat-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .zakat-form {
+            margin-bottom: 15px;
+        }
+
+        .zakat-input-group {
+            margin-bottom: 12px;
+        }
+
+        .zakat-label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .zakat-input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .zakat-input:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        .zakat-result {
+            background: #e8f5e8;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            text-align: center;
+            border-right: 4px solid #2ecc71;
+        }
+
+        .zakat-amount {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2ecc71;
+            margin: 10px 0;
+        }
+
+        .zakat-info {
+            font-size: 12px;
+            color: #7f8c8d;
+            margin-top: 8px;
+        }
+
+        .calculate-zakat-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        /* وعاء الزكاة */
+        .zakat-vessel-section {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border-right: 4px solid #2ecc71;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .zakat-vessel-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .zakat-vessel-card {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .zakat-vessel-balance {
+            font-size: 32px;
+            font-weight: 700;
+            margin: 15px 0;
+        }
+
+        .zakat-vessel-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .zakat-vessel-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .zakat-vessel-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid white;
+            padding: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .zakat-vessel-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .zakat-auto-settings {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .setting-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .setting-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .setting-item input {
+            margin-left: 10px;
+        }
+
+        .setting-item label {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .zakat-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .zakat-stat {
+            background: white;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #e0e0e0;
+        }
+
+        .zakat-stat-number {
+            font-size: 18px;
+            font-weight: 700;
+            color: #2ecc71;
+            margin-bottom: 5px;
+        }
+
+        .zakat-stat-label {
+            font-size: 12px;
+            color: #7f8c8d;
+        }
+
+        /* زر المساعد الذكي العائم */
+        .ai-assistant-floating {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        .ai-assistant-floating:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(0,0,0,0.4);
+        }
+
+        .assistant-icon {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* نافذة المحادثة */
+        .ai-assistant-modal {
+            position: fixed;
+            bottom: 100px;
+            left: 30px;
+            width: 350px;
+            height: 500px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            z-index: 1001;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .ai-assistant-modal.active {
+            display: flex;
+        }
+
+        .assistant-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            position: relative;
+        }
+
+        .assistant-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .assistant-close {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.2);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .assistant-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            background: #f8f9fa;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .message.user {
+            justify-content: flex-end;
+        }
+
+        .message-bubble {
+            max-width: 80%;
+            padding: 12px 15px;
+            border-radius: 18px;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .message.assistant .message-bubble {
+            background: white;
+            color: #2c3e50;
+            border-bottom-right-radius: 5px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .message.user .message-bubble {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+            border-bottom-left-radius: 5px;
+        }
+
+        .assistant-input {
+            padding: 15px;
+            border-top: 1px solid #e9ecef;
+            background: white;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .message-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 25px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .message-input:focus {
+            border-color: #667eea;
+        }
+
+        .send-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quick-questions {
+            padding: 10px 15px;
+            background: #f8f9fa;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .quick-title {
+            font-size: 12px;
+            color: #7f8c8d;
+            margin-bottom: 8px;
+        }
+
+        .quick-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .quick-btn {
+            background: white;
+            border: 1px solid #e0e0e0;
+            padding: 8px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quick-btn:hover {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- شريط اختيار الفئة -->
+        <div class="category-bar">
+            <button class="category-btn individual active" onclick="switchCategory('individual')">الأفراد</button>
+            <button class="category-btn business" onclick="switchCategory('business')">الأعمال</button>
+            <button class="category-btn retirement" onclick="switchCategory('retirement')">التقاعد</button>
+        </div>
+
+        <!-- قسم الأفراد -->
+        <div class="category-section active" id="individualSection">
+            <!-- الرئيسية -->
+            <div class="nav-section individual active" id="individualHome">
+                <!-- شريط التحية -->
+                <div class="welcome-header individual">
+                    <h2>مرحباً، أحمد!</h2>
+                    <p>رصيدك الحالي: ٧٬٦١١ ر.س</p>
+                </div>
+
+                <div style="padding: 20px; text-align: center;">
+                    <div class="savings-display individual">
+                        <div class="savings-amount individual">٤٬٦٩٦ ر.س</div>
+                        <div class="savings-label">المبلغ المدخر هذا الشهر</div>
+                    </div>
+
+                    <div class="image-container individual">
+                        🌱
+                    </div>
+
+                    <div class="progress-bar individual">
+                        <div class="progress individual" style="width: 75%;"></div>
+                    </div>
+                    <div style="margin: 10px 0;">النبتة المتوسطة - أحسنت! 💪</div>
+                    <div>ادخرت <span>75</span>% من هدفك الشهري</div>
+                    <button class="water-btn individual" onclick="waterPlant()">سقي النبتة 💧</button>
+                </div>
+
+                <!-- محفظتي -->
+                <div class="wallet-section">
+                    <div style="font-weight: 600; margin-bottom: 15px; font-size: 18px;">محفظتي</div>
+                    <div class="wallet-card individual">
+                        <div style="text-align: center;">رصيد المحفظة</div>
+                        <div class="wallet-balance">٧٬٦١١ ر.س</div>
+                        <div class="wallet-actions">
+                            <div class="wallet-btn">
+                                <i class="fas fa-plus"></i>
+                                إضافة
+                            </div>
+                            <div class="wallet-btn">
+                                <i class="fas fa-minus"></i>
+                                سحب
+                            </div>
+                            <div class="wallet-btn">
+                                <i class="fas fa-paper-plane"></i>
+                                تحويل
+                            </div>
+                            <div class="wallet-btn">
+                                <i class="fas fa-hand-holding-usd"></i>
+                                طلب
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- قسم الإنفاق المطوي في الرئيسية -->
+                <div class="spending-accordion">
+                    <div class="spending-accordion-header" onclick="toggleSpendingAccordion(this)">
+                        <div class="spending-accordion-title">
+                            <span class="spending-accordion-icon">💸</span>
+                            إدارة الإنفاق
+                        </div>
+                        <span class="spending-accordion-arrow">▼</span>
+                    </div>
+                    <div class="spending-accordion-content">
+                        <div style="font-weight: 600; margin-bottom: 10px; color: #2c3e50;">الميزانية: ٨٬٠٠٠ ر.س</div>
+                        
+                        <div class="spending-actions">
+                            <button class="spending-action-btn income">
+                                <i class="fas fa-plus"></i>
+                                إضافة دخل
+                            </button>
+                            <button class="spending-action-btn expense">
+                                <i class="fas fa-minus"></i>
+                                تسجيل إنفاق
+                            </button>
+                        </div>
+                        
+                        <div class="spending-divider"></div>
+                        
+                        <div class="spending-category">
+                            <div class="category-icon rent">
+                                <i class="fas fa-home"></i>
+                            </div>
+                            <div class="category-info">
+                                <div class="category-name">الإيجار</div>
+                                <div class="category-description">دخل أساسي</div>
+                            </div>
+                            <div class="category-amount">٢٬٠٠٠ ر.س</div>
+                        </div>
+                        
+                        <div class="spending-category">
+                            <div class="category-icon food">
+                                <i class="fas fa-utensils"></i>
+                            </div>
+                            <div class="category-info">
+                                <div class="category-name">الطعام</div>
+                                <div class="category-description">مطاعم وسوبرماركت</div>
+                            </div>
+                            <div class="category-amount">١٬٢٠٠ ر.س</div>
+                        </div>
+                        
+                        <div class="spending-category">
+                            <div class="category-icon transport">
+                                <i class="fas fa-car"></i>
+                            </div>
+                            <div class="category-info">
+                                <div class="category-name">المواصلات</div>
+                                <div class="category-description">بنزين ومواقف</div>
+                            </div>
+                            <div class="category-amount">٦٠٠ ر.س</div>
+                        </div>
+                        
+                        <div class="spending-category">
+                            <div class="category-icon entertainment">
+                                <i class="fas fa-film"></i>
+                            </div>
+                            <div class="category-info">
+                                <div class="category-name">الترفيه</div>
+                                <div class="category-description">أفلام ومقاهي</div>
+                            </div>
+                            <div class="category-amount">٤٠٠ ر.س</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- الأهداف -->
+                <div class="goals-section">
+                    <div class="goals-title">
+                        <span>أهدافك</span>
+                        <button class="add-goal-btn individual" onclick="showAddGoalModal('individual')">
+                            <i class="fas fa-plus"></i>
+                            إضافة هدف
+                        </button>
+                    </div>
+                    <div id="individualGoalsList">
+                        <div class="goal-card individual">
+                            <div class="goal-name">رحلة إلى تركيا</div>
+                            <div class="goal-progress">
+                                <div class="goal-percentage individual">53% محقق</div>
+                                <div class="goal-days">ينتهي بعد 54 يوم</div>
+                            </div>
+                            <div class="goal-progress-bar">
+                                <div class="goal-progress-fill individual" style="width: 53%;"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="goal-card individual">
+                            <div class="goal-name">لابتوب جديد</div>
+                            <div class="goal-progress">
+                                <div class="goal-percentage individual">60% محقق</div>
+                                <div class="goal-days">ينتهي بعد 30 يوم</div>
+                            </div>
+                            <div class="goal-progress-bar">
+                                <div class="goal-progress-fill individual" style="width: 60%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- قسم التحديات -->
+            <div class="nav-section individual" id="individualChallenge">
+                <div class="challenge-section">
+                    <!-- زر إنشاء تحدي جديد -->
+                    <button class="create-challenge-btn">
+                        <i class="fas fa-plus"></i>
+                        إنشاء تحدي جديد
+                    </button>
+
+                    <!-- تحدي جماعي نشط -->
+                    <div class="group-challenge-card">
+                        <div class="challenge-title">تحدي العائلة الشهري</div>
+                        <div class="challenge-description">
+                            2000 ريال مع عائلتك هذا الشهر
+                        </div>
+                        
+                        <div class="challenge-stats">
+                            <div class="stat">
+                                <div class="stat-number">٨٬٠٠٠</div>
+                                <div class="stat-label">ريال محفوظ</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-number">١٥</div>
+                                <div class="stat-label">يوم متبقي</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-number">٥</div>
+                                <div class="stat-label">مشارك</div>
+                            </div>
+                        </div>
+
+                        <button class="join-challenge-btn">
+                            انضم إلى التحدي
+                        </button>
+                    </div>
+
+                    <!-- حديقة المجموعة -->
+                    <div class="group-garden">
+                        <div class="garden-title">حديقة المجموعة</div>
+                        <div class="friends-plants">
+                            <!-- فاطمة عبدالله - ورقة واحدة -->
+                            <div class="friend-plant-card">
+                                <div class="friend-plant-avatar" style="background: #3498db;">ف</div>
+                                <div class="simple-plant">
+                                    <div class="plant-stem" style="--stem-height: 30px;"></div>
+                                    <div class="single-leaf"></div>
+                                    <div class="plant-pot"></div>
+                                </div>
+                                <div class="plant-progress">
+                                    <div class="plant-progress-fill" style="--progress-width: 75%;"></div>
+                                </div>
+                                <div class="friend-plant-name">فاطمة عبدالله</div>
+                                <div class="friend-plant-level">أخت - ٧٥٪ محققة</div>
+                            </div>
+                            
+                            <!-- محمد أحمد - ورقتين -->
+                            <div class="friend-plant-card">
+                                <div class="friend-plant-avatar" style="background: #2ecc71;">م</div>
+                                <div class="simple-plant">
+                                    <div class="plant-stem" style="--stem-height: 40px;"></div>
+                                    <div class="double-leaves">
+                                        <div class="double-leaf"></div>
+                                        <div class="double-leaf"></div>
+                                    </div>
+                                    <div class="plant-pot"></div>
+                                </div>
+                                <div class="plant-progress">
+                                    <div class="plant-progress-fill" style="--progress-width: 90%;"></div>
+                                </div>
+                                <div class="friend-plant-name">محمد أحمد</div>
+                                <div class="friend-plant-level">صديق - ٩٠٪ محققة</div>
+                            </div>
+                            
+                            <!-- نورة خالد - ورقة واحدة -->
+                            <div class="friend-plant-card">
+                                <div class="friend-plant-avatar" style="background: #e74c3c;">ن</div>
+                                <div class="simple-plant">
+                                    <div class="plant-stem" style="--stem-height: 35px;"></div>
+                                    <div class="single-leaf"></div>
+                                    <div class="plant-pot"></div>
+                                </div>
+                                <div class="plant-progress">
+                                    <div class="plant-progress-fill" style="--progress-width: 80%;"></div>
+                                </div>
+                                <div class="friend-plant-name">نورة خالد</div>
+                                <div class="friend-plant-level">صديقة - ٨٠٪ محققة</div>
+                            </div>
+                            
+                            <!-- علي سالم - ورقتين -->
+                            <div class="friend-plant-card">
+                                <div class="friend-plant-avatar" style="background: #f39c12;">ع</div>
+                                <div class="simple-plant">
+                                    <div class="plant-stem" style="--stem-height: 38px;"></div>
+                                    <div class="double-leaves">
+                                        <div class="double-leaf"></div>
+                                        <div class="double-leaf"></div>
+                                    </div>
+                                    <div class="plant-pot"></div>
+                                </div>
+                                <div class="plant-progress">
+                                    <div class="plant-progress-fill" style="--progress-width: 85%;"></div>
+                                </div>
+                                <div class="friend-plant-name">علي سالم</div>
+                                <div class="friend-plant-level">أخ - ٨٥٪ محققة</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- قسم الاستثمار للأفراد -->
+            <div class="nav-section individual" id="individualInvestment">
+                <div class="investment-section">
+                    <div class="investment-title">الاستثمار للشباب</div>
+                    <div class="investment-subtitle">اختر نوع الاستثمار المناسب لك</div>
+                    
+                    <!-- صناديق الاستثمار الآمنة -->
+                    <div class="accordion">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <div class="accordion-title">
+                                <span class="accordion-icon">🏦</span>
+                                صناديق الاستثمار الآمنة
+                            </div>
+                            <span class="accordion-arrow">▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="investment-option">
+                                <div class="option-icon">📊</div>
+                                <div class="option-info">
+                                    <div class="option-name">الصندوق السعودي المتوازن</div>
+                                    <div class="option-description">استثمار آمن في الأسهم والسندات المحلية</div>
+                                </div>
+                                <div class="option-return">+٥٪ سنوياً</div>
+                            </div>
+                            <div class="investment-option">
+                                <div class="option-icon">🌍</div>
+                                <div class="option-info">
+                                    <div class="option-name">الصندوق العالمي</div>
+                                    <div class="option-description">تنويع عالمي بمخاطر منخفضة</div>
+                                </div>
+                                <div class="option-return">+٧٪ سنوياً</div>
+                            </div>
+                            <div class="investment-option">
+                                <div class="option-icon">🛡️</div>
+                                <div class="option-info">
+                                    <div class="option-name">صندوق الدخل الثابت</div>
+                                    <div class="option-description">عوائد ثابتة ومضمونة</div>
+                                </div>
+                                <div class="option-return">+٤٪ سنوياً</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- الأسهم والعملات -->
+                    <div class="accordion">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <div class="accordion-title">
+                                <span class="accordion-icon">💹</span>
+                                الأسهم والعملات
+                            </div>
+                            <span class="accordion-arrow">▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="investment-option">
+                                <div class="option-icon">📈</div>
+                                <div class="option-info">
+                                    <div class="option-name">أسهم الشركات الناشئة</div>
+                                    <div class="option-description">استثمار في شركات واعدة بنمو سريع</div>
+                                </div>
+                                <div class="option-return">+١٥٪ سنوياً</div>
+                            </div>
+                            <div class="investment-option">
+                                <div class="option-icon">₿</div>
+                                <div class="option-info">
+                                    <div class="option-name">العملات الرقمية</div>
+                                    <div class="option-description">استثمار في البيتكوين والعملات المشفرة</div>
+                                </div>
+                                <div class="option-return">+٢٥٪ سنوياً</div>
+                            </div>
+                            <div class="investment-option">
+                                <div class="option-icon">🌐</div>
+                                <div class="option-info">
+                                    <div class="option-name">الأسهم العالمية</div>
+                                    <div class="option-description">استثمار في شركات التكنولوجيا العالمية</div>
+                                </div>
+                                <div class="option-return">+١٢٪ سنوياً</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- المشاريع الصغيرة -->
+                    <div class="accordion">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <div class="accordion-title">
+                                <span class="accordion-icon">🚀</span>
+                                المشاريع الصغيرة
+                            </div>
+                            <span class="accordion-arrow">▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="investment-option">
+                                <div class="option-icon">🛒</div>
+                                <div class="option-info">
+                                    <div class="option-name">التجارة الإلكترونية</div>
+                                    <div class="option-description">بيع منتجات عبر الإنترنت برأس مال بسيط</div>
+                                </div>
+                                <div class="option-return">+٣٠٪ سنوياً</div>
+                            </div>
+                            <div class="investment-option">
+                                <div class="option-icon">💻</div>
+                                <div class="option-info">
+                                    <div class="option-name">الخدمات الرقمية</div>
+                                    <div class="option-description">تقديم خدمات تصميم أو برمجة</div>
+                                </div>
+                                <div class="option-return">+٤٠٪ سنوياً</div>
+                            </div>
+                            <div class="investment-option">
+                                <div class="option-icon">🎥</div>
+                                <div class="option-info">
+                                    <div class="option-name">المحتوى الرقمي</div>
+                                    <div class="option-description">إنشاء قنوات يوتيوب أو محتوى تعليمي</div>
+                                </div>
+                                <div class="option-return">+٥٠٪ سنوياً</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- استثمار في الذات -->
+                    <div class="accordion">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <div class="accordion-title">
+                                <span class="accordion-icon">🎯</span>
+                                استثمار في الذات
+                            </div>
+                            <span class="accordion-arrow">▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="investment-option">
+                                <div class="option-icon">📚</div>
+                                <div class="option-info">
+                                    <div class="option-name">الدورات المتخصصة</div>
+                                    <div class="option-description">تعلم مهارات جديدة تزيد دخلك</div>
+                                </div>
+                                <div class="option-return">+٢٠٠٪ عائد</div>
+                            </div>
+                            <div class="investment-option">
+                                <div class="option-icon">🌐</div>
+                                <div class="option-info">
+                                    <div class="option-name">تعليم اللغات</div>
+                                    <div class="option-description">إتقان لغات أجنبية تفتح فرص جديدة</div>
+                                </div>
+                                <div class="option-return">+١٥٠٪ عائد</div>
+                            </div>
+                            <div class="investment-option">
+                                <div class="option-icon">💼</div>
+                                <div class="option-info">
+                                    <div class="option-name">شهادات مهنية</div>
+                                    <div class="option-description">شهادات معتمدة ترفع من قيمة سيرتك الذاتية</div>
+                                </div>
+                                <div class="option-return">+١٠٠٪ عائد</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="water-btn individual" style="width: 100%; margin-top: 20px;">
+                        <i class="fas fa-chart-line"></i>
+                        بدء رحلتي الاستثمارية
+                    </button>
+                </div>
+            </div>
+
+            <!-- قسم المكافآت للأفراد -->
+            <div class="nav-section individual" id="individualRewards">
+                <div class="rewards-section">
+                    <div class="rewards-title">المكافآت والإنجازات</div>
+                    
+                    <div class="rewards-header">
+                        <div class="user-level individual">المستوى: مدخر نشيط</div>
+                        <div style="font-size: 14px; color: #7f8c8d;">٧٩ نقطة</div>
+                    </div>
+                    
+                    <div class="level-progress">
+                        <div class="level-title">تقدمك نحو المستوى التالي</div>
+                        <div class="level-bar">
+                            <div class="level-fill individual" style="width: 79%;"></div>
+                        </div>
+                        <div class="level-info">
+                            <span>المستوى الحالي</span>
+                            <span>٧٩٪</span>
+                            <span>المستوى التالي</span>
+                        </div>
+                    </div>
+                    
+                    <div class="rewards-grid">
+                        <!-- مكافآت مكتسبة -->
+                        <div class="reward-card earned">
+                            <div class="reward-icon">🌱</div>
+                            <div class="reward-name">المدخر الجديد</div>
+                            <div class="reward-desc">وفر 1000 ريال</div>
+                            <div class="progress-info">مكتمل!</div>
+                        </div>
+                        
+                        <div class="reward-card earned">
+                            <div class="reward-icon">💪</div>
+                            <div class="reward-name">منتظم</div>
+                            <div class="reward-desc">وفر لمدة 7 أيام</div>
+                            <div class="progress-info">مكتمل!</div>
+                        </div>
+                        
+                        <!-- مكافآت قيد التقدم -->
+                        <div class="reward-card">
+                            <div class="reward-icon">🏆</div>
+                            <div class="reward-name">المدخر المثالي</div>
+                            <div class="reward-desc">وفر 5000 ريال</div>
+                            <div class="reward-progress">
+                                <div class="reward-progress-fill" style="width: 75%;"></div>
+                            </div>
+                            <div class="progress-info">٧٥٪ مكتمل</div>
+                        </div>
+                        
+                        <div class="reward-card">
+                            <div class="reward-icon">📈</div>
+                            <div class="reward-name">متسابق الادخار</div>
+                            <div class="reward-desc">حقق 3 أهداف</div>
+                            <div class="reward-progress">
+                                <div class="reward-progress-fill" style="width: 66%;"></div>
+                            </div>
+                            <div class="progress-info">٢/٣ أهداف</div>
+                        </div>
+                        
+                        <!-- مكافآت مقفلة -->
+                        <div class="reward-card locked">
+                            <div class="reward-icon">🚀</div>
+                            <div class="reward-name">محترف الادخار</div>
+                            <div class="reward-desc">وفر 10000 ريال</div>
+                            <div class="progress-info">غير مفتوح بعد</div>
+                        </div>
+                        
+                        <div class="reward-card locked">
+                            <div class="reward-icon">👑</div>
+                            <div class="reward-name">أسطورة الادخار</div>
+                            <div class="reward-desc">حقق 10 أهداف</div>
+                            <div class="progress-info">غير مفتوح بعد</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ملف الأفراد الشخصي -->
+            <div class="nav-section individual" id="individualProfile">
+                <div class="profile-header">
+                    <div class="profile-avatar">أ</div>
+                    <div class="profile-name">أحمد محمد</div>
+                    <div class="profile-level">مستوى: معترف الادخار</div>
+                </div>
+                
+                <div class="profile-stats">
+                    <div class="profile-stat">
+                        <div class="profile-stat-number">٨</div>
+                        <div class="profile-stat-label">أهداف محققة</div>
+                    </div>
+                    <div class="profile-stat">
+                        <div class="profile-stat-number">٣</div>
+                        <div class="profile-stat-label">تحديات قاربها</div>
+                    </div>
+                    <div class="profile-stat">
+                        <div class="profile-stat-number">٤٥</div>
+                        <div class="profile-stat-label">يوم ادخار</div>
+                    </div>
+                    <div class="profile-stat">
+                        <div class="profile-stat-number">٧٩٪</div>
+                        <div class="profile-stat-label">نسبة النجاح</div>
+                    </div>
+                </div>
+                
+                <div class="settings-section">
+                    <div class="settings-title">الإعدادات</div>
+                    <div class="settings-list">
+                        <div class="settings-item">
+                            <span>ربط الحسابات البنكية</span>
+                            <i class="fas fa-chevron-left"></i>
+                        </div>
+                        <div class="settings-item">
+                            <span>الإشعارات</span>
+                            <i class="fas fa-chevron-left"></i>
+                        </div>
+                        <div class="settings-item">
+                            <span>إدارة الأصدقاء</span>
+                            <i class="fas fa-chevron-left"></i>
+                        </div>
+                        <div class="settings-item">
+                            <span>المساعدة والدعم</span>
+                            <i class="fas fa-chevron-left"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- قسم الأعمال -->
+        <div class="category-section" id="businessSection">
+            <!-- الرئيسية -->
+            <div class="nav-section business active" id="businessHome">
+                <!-- شريط التحية -->
+                <div class="welcome-header business">
+                    <h2>مرحباً، أحمد!</h2>
+                    <p>رصيد الشركة الحالي: ٢٥٬٠٠٠ ر.س</p>
+                </div>
+
+                <div style="padding: 20px; text-align: center;">
+                    <div class="savings-display business">
+                        <div class="savings-amount business">٧٬٥٠٠ ر.س</div>
+                        <div class="savings-label">المبلغ المدخر هذا الشهر</div>
+                    </div>
+
+                    <div class="image-container business">
+                        💼
+                    </div>
+
+                    <div class="progress-bar business">
+                        <div class="progress business" style="width: 60%;"></div>
+                    </div>
+                    <div style="margin: 10px 0;">نمت بنسبة 60% هذا الشهر</div>
+                    <button class="water-btn business">استثمر في النمو 💼</button>
+                </div>
+
+                <!-- محفظة الأعمال -->
+                <div class="wallet-section">
+                    <div style="font-weight: 600; margin-bottom: 15px; font-size: 18px;">محفظة الشركة</div>
+                    <div class="wallet-card business">
+                        <div style="text-align: center;">رصيد المحفظة</div>
+                        <div class="wallet-balance">٢٥٬٠٠٠ ر.س</div>
+                        <div class="wallet-actions">
+                            <div class="wallet-btn">
+                                <i class="fas fa-plus"></i>
+                                إيداع
+                            </div>
+                            <div class="wallet-btn">
+                                <i class="fas fa-minus"></i>
+                                سحب
+                            </div>
+                            <div class="wallet-btn">
+                                <i class="fas fa-paper-plane"></i>
+                                تحويل
+                            </div>
+                            <div class="wallet-btn">
+                                <i class="fas fa-file-invoice"></i>
+                                فواتير
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- الاستثمارات -->
+                <div class="investment-options">
+                    <div class="investment-card">
+                        <div style="font-weight: 600; margin-bottom: 5px;">توسعة المصنع</div>
+                        <div style="color: #2ecc71; font-weight: 600;">٢٠٪+ عائد</div>
+                        <div style="font-size: 12px; color: #7f8c8d; margin-top: 5px;">استثمار في التوسعة الإنتاجية</div>
+                    </div>
+                    <div class="investment-card">
+                        <div style="font-weight: 600; margin-bottom: 5px;">التسويق الرقمي</div>
+                        <div style="color: #2ecc71; font-weight: 600;">١٥٪+ عائد</div>
+                        <div style="font-size: 12px; color: #7f8c8d; margin-top: 5px;">زيادة المبيعات عبر الإنترنت</div>
+                    </div>
+                </div>
+
+                <!-- الأهداف -->
+                <div class="goals-section">
+                    <div class="goals-title">
+                        <span>أهداف الشركة</span>
+                        <button class="add-goal-btn business" onclick="showAddGoalModal('business')">
+                            <i class="fas fa-plus"></i>
+                            إضافة هدف
+                        </button>
+                    </div>
+                    <div id="businessGoalsList">
+                        <div class="goal-card business">
+                            <div class="goal-name">توسعة فريق المبيعات</div>
+                            <div class="goal-progress">
+                                <div class="goal-percentage business">40% محقق</div>
+                                <div class="goal-days">ينتهي بعد 90 يوم</div>
+                            </div>
+                            <div class="goal-progress-bar">
+                                <div class="goal-progress-fill business" style="width: 40%;"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="goal-card business">
+                            <div class="goal-name">زيادة رأس المال</div>
+                            <div class="goal-progress">
+                                <div class="goal-percentage business">75% محقق</div>
+                                <div class="goal-days">ينتهي بعد 45 يوم</div>
+                            </div>
+                            <div class="goal-progress-bar">
+                                <div class="goal-progress-fill business" style="width: 75%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الاستثمار للأعمال -->
+            <div class="nav-section business" id="businessInvestment">
+                <div style="padding: 20px;">
+                    <h3>استثمارات الأعمال</h3>
+                    <div class="investment-options">
+                        <div class="investment-card">
+                            <div style="font-weight: 600; margin-bottom: 5px;">توسعة المصنع</div>
+                            <div style="color: #2ecc71; font-weight: 600;">٢٠٪+ عائد</div>
+                            <div style="font-size: 12px; color: #7f8c8d; margin-top: 5px;">استثمار في التوسعة الإنتاجية</div>
+                        </div>
+                        <div class="investment-card">
+                            <div style="font-weight: 600; margin-bottom: 5px;">التسويق الرقمي</div>
+                            <div style="color: #2ecc71; font-weight: 600;">١٥٪+ عائد</div>
+                            <div style="font-size: 12px; color: #7f8c8d; margin-top: 5px;">زيادة المبيعات عبر الإنترنت</div>
+                        </div>
+                        <div class="investment-card">
+                            <div style="font-weight: 600; margin-bottom: 5px;">البحث والتطوير</div>
+                            <div style="color: #2ecc71; font-weight: 600;">٢٥٪+ عائد</div>
+                            <div style="font-size: 12px; color: #7f8c8d; margin-top: 5px;">تطوير منتجات جديدة</div>
+                        </div>
+                    </div>
+                    <button class="water-btn business" style="width: 100%; margin-top: 20px;">بدء خطة الاستثمار</button>
+                </div>
+            </div>
+
+            <!-- الرواتب للأعمال -->
+            <div class="nav-section business" id="businessSalaries">
+                <div style="padding: 20px;">
+                    <h3>إدارة الرواتب والزكاة</h3>
+                    
+                    <!-- وعاء الزكاة بنمط الطي -->
+                    <div class="zakat-vessel-accordion">
+                        <div class="zakat-vessel-accordion-header" onclick="toggleZakatVesselAccordion(this)">
+                            <div class="zakat-vessel-accordion-title">
+                                <span class="zakat-vessel-accordion-icon">🏦</span>
+                                وعاء الزكاة التلقائي
+                            </div>
+                            <span class="zakat-vessel-accordion-arrow">▼</span>
+                        </div>
+                        <div class="zakat-vessel-accordion-content">
+                            <div class="zakat-vessel-card">
+                                <div style="text-align: center;">رصيد وعاء الزكاة</div>
+                                <div class="zakat-vessel-balance">٢٬٥٠٠ ر.س</div>
+                                <div class="zakat-vessel-info">
+                                    <div>آخر تحديث: ١ رمضان</div>
+                                    <div>الحالة: ⏳ ينتظر الإخراج</div>
+                                </div>
+                                <div class="zakat-vessel-actions">
+                                    <button class="zakat-vessel-btn" onclick="distributeZakat()">
+                                        <i class="fas fa-share-alt"></i>
+                                        توزيع الزكاة
+                                    </button>
+                                    <button class="zakat-vessel-btn" onclick="showZakatHistory()">
+                                        <i class="fas fa-history"></i>
+                                        السجل
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="zakat-auto-settings">
+                                <h4>⚙️ الإعدادات التلقائية</h4>
+                                <div class="setting-item">
+                                    <input type="checkbox" id="autoZakatCalculation" checked>
+                                    <label for="autoZakatCalculation">الحساب التلقائي للزكاة</label>
+                                </div>
+                                <div class="setting-item">
+                                    <input type="checkbox" id="autoZakatDeduction" checked>
+                                    <label for="autoZakatDeduction">الخصم التلقائي في وعاء الزكاة</label>
+                                </div>
+                                <div class="setting-item">
+                                    <input type="checkbox" id="zakatReminders" checked>
+                                    <label for="zakatReminders">التذكير بموعد إخراج الزكاة</label>
+                                </div>
+                            </div>
+                            
+                            <div class="zakat-stats">
+                                <div class="zakat-stat">
+                                    <div class="zakat-stat-number">٢.٥٪</div>
+                                    <div class="zakat-stat-label">نسبة الزكاة</div>
+                                </div>
+                                <div class="zakat-stat">
+                                    <div class="zakat-stat-number">٨٥٬٠٠٠ ر.س</div>
+                                    <div class="zakat-stat-label">النصاب الحالي</div>
+                                </div>
+                                <div class="zakat-stat">
+                                    <div class="zakat-stat-number">١٢</div>
+                                    <div class="zakat-stat-label">شهر قمري</div>
+                                </div>
+                                <div class="zakat-stat">
+                                    <div class="zakat-stat-number">٣٠ يوم</div>
+                                    <div class="zakat-stat-label">متبقي للزكاة</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- حاسبة الزكاة بنمط الطي -->
+                    <div class="zakat-calculator-accordion">
+                        <div class="zakat-calculator-accordion-header" onclick="toggleZakatCalculatorAccordion(this)">
+                            <div class="zakat-calculator-accordion-title">
+                                <span class="zakat-calculator-accordion-icon">🧮</span>
+                                حاسبة زكاة الشركة
+                            </div>
+                            <span class="zakat-calculator-accordion-arrow">▼</span>
+                        </div>
+                        <div class="zakat-calculator-accordion-content">
+                            <div class="zakat-form">
+                                <div class="zakat-input-group">
+                                    <label class="zakat-label">رأس المال المتداول</label>
+                                    <input type="number" class="zakat-input" id="workingCapital" placeholder="أدخل رأس المال المتداول">
+                                </div>
+                                
+                                <div class="zakat-input-group">
+                                    <label class="zakat-label">الأرباح السنوية</label>
+                                    <input type="number" class="zakat-input" id="annualProfit" placeholder="أدخل الأرباح السنوية">
+                                </div>
+                                
+                                <div class="zakat-input-group">
+                                    <label class="zakat-label">المستحقات (الذمم المدينة)</label>
+                                    <input type="number" class="zakat-input" id="receivables" placeholder="أدخل المستحقات">
+                                </div>
+                                
+                                <div class="zakat-input-group">
+                                    <label class="zakat-label">الديون المستحقة</label>
+                                    <input type="number" class="zakat-input" id="debts" placeholder="أدخل الديون المستحقة">
+                                </div>
+                                
+                                <button class="calculate-zakat-btn" onclick="calculateZakat()">
+                                    <i class="fas fa-calculator"></i>
+                                    حساب الزكاة
+                                </button>
+                            </div>
+                            
+                            <div class="zakat-result" id="zakatResult" style="display: none;">
+                                <div>قيمة الزكاة المستحقة</div>
+                                <div class="zakat-amount" id="zakatAmount">٠ ر.س</div>
+                                <div class="zakat-info">(٢.٥٪ من صافي الأصول الخاضعة للزكاة)</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="salary-management">
+                        <div class="salary-actions">
+                            <button class="salary-action-btn">إضافة موظف</button>
+                            <button class="salary-action-btn">إرسال الرواتب</button>
+                            <button class="salary-action-btn">جدولة الرواتب</button>
+                            <button class="salary-action-btn">كشف الرواتب</button>
+                        </div>
+
+                        <div class="employees-list">
+                            <div style="font-weight: 600; margin-bottom: 10px;">قائمة الموظفين</div>
+                            <div class="employee-item">
+                                <div>
+                                    <div style="font-weight: 600;">أحمد محمد</div>
+                                    <div style="font-size: 12px; color: #7f8c8d;">3,000 ر.س</div>
+                                </div>
+                                <div style="font-size: 12px; color: #7f8c8d;">SA03******67519</div>
+                            </div>
+                            <div class="employee-item">
+                                <div>
+                                    <div style="font-weight: 600;">فاطمة عبدالله</div>
+                                    <div style="font-size: 12px; color: #7f8c8d;">2,500 ر.س</div>
+                                </div>
+                                <div style="font-size: 12px; color: #7f8c8d;">SA03******67520</div>
+                            </div>
+                            <div class="employee-item">
+                                <div>
+                                    <div style="font-weight: 600;">خالد سعيد</div>
+                                    <div style="font-size: 12px; color: #7f8c8d;">2,000 ر.س</div>
+                                </div>
+                                <div style="font-size: 12px; color: #7f8c8d;">SA03******67521</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- قسم المكافآت للأعمال -->
+            <div class="nav-section business" id="businessRewards">
+                <div class="rewards-section">
+                    <div class="rewards-title">مكافآت الشركة</div>
+                    
+                    <div class="rewards-header">
+                        <div class="user-level business">المستوى: شركة ناشئة</div>
+                        <div style="font-size: 14px; color: #7f8c8d;">٦٥ نقطة</div>
+                    </div>
+                    
+                    <div class="level-progress">
+                        <div class="level-title">تقدمك نحو المستوى التالي</div>
+                        <div class="level-bar">
+                            <div class="level-fill business" style="width: 65%;"></div>
+                        </div>
+                        <div class="level-info">
+                            <span>المستوى الحالي</span>
+                            <span>٦٥٪</span>
+                            <span>المستوى التالي</span>
+                        </div>
+                    </div>
+                    
+                    <div class="rewards-grid">
+                        <!-- مكافآت مكتسبة -->
+                        <div class="reward-card earned">
+                            <div class="reward-icon">💼</div>
+                            <div class="reward-name">الشركة الناشئة</div>
+                            <div class="reward-desc">أول 3 أشهر عمل</div>
+                            <div class="progress-info">مكتمل!</div>
+                        </div>
+                        
+                        <div class="reward-card earned">
+                            <div class="reward-icon">📊</div>
+                            <div class="reward-name">ربحية أولية</div>
+                            <div class="reward-desc">تحقيق أول ربح</div>
+                            <div class="progress-info">مكتمل!</div>
+                        </div>
+                        
+                        <!-- مكافآت قيد التقدم -->
+                        <div class="reward-card">
+                            <div class="reward-icon">🚀</div>
+                            <div class="reward-name">النمو المستدام</div>
+                            <div class="reward-desc">زيادة الأرباح 50%</div>
+                            <div class="reward-progress">
+                                <div class="reward-progress-fill" style="width: 60%;"></div>
+                            </div>
+                            <div class="progress-info">٦٠٪ مكتمل</div>
+                        </div>
+                        
+                        <div class="reward-card">
+                            <div class="reward-icon">👥</div>
+                            <div class="reward-name">فريق متكامل</div>
+                            <div class="reward-desc">توظيف 5 موظفين</div>
+                            <div class="reward-progress">
+                                <div class="reward-progress-fill" style="width: 40%;"></div>
+                            </div>
+                            <div class="progress-info">٢/٥ موظفين</div>
+                        </div>
+                        
+                        <!-- مكافآت مقفلة -->
+                        <div class="reward-card locked">
+                            <div class="reward-icon">🏢</div>
+                            <div class="reward-name">الشركة الراسخة</div>
+                            <div class="reward-desc">سنة كاملة من العمل</div>
+                            <div class="progress-info">غير مفتوح بعد</div>
+                        </div>
+                        
+                        <div class="reward-card locked">
+                            <div class="reward-icon">🌍</div>
+                            <div class="reward-name">التوسع العالمي</div>
+                            <div class="reward-desc">الوصول لأسواق جديدة</div>
+                            <div class="progress-info">غير مفتوح بعد</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ملف الأعمال الشخصي -->
+            <div class="nav-section business" id="businessProfile">
+                <div class="profile-header">
+                    <div class="profile-avatar">ش</div>
+                    <div class="profile-name">شركة التقنية المحدودة</div>
+                    <div class="profile-level">مستوى: شركة ناشئة</div>
+                </div>
+                
+                <div class="profile-stats">
+                    <div class="profile-stat">
+                        <div class="profile-stat-number">٥</div>
+                        <div class="profile-stat-label">أهداف محققة</div>
+                    </div>
+                    <div class="profile-stat">
+                        <div class="profile-stat-number">٢</div>
+                        <div class="profile-stat-label">استثمارات ناجحة</div>
+                    </div>
+                    <div class="profile-stat">
+                        <div class="profile-stat-number">١٢</div>
+                        <div class="profile-stat-label">شهر عمل</div>
+                    </div>
+                    <div class="profile-stat">
+                        <div class="profile-stat-number">٨٥٪</div>
+                        <div class="profile-stat-label">نسبة النجاح</div>
+                    </div>
+                </div>
+                
+                <div class="settings-section">
+                    <div class="settings-title">إعدادات الشركة</div>
+                    <div class="settings-list">
+                        <div class="settings-item">
+                            <span>ربط الحسابات البنكية</span>
+                            <i class="fas fa-chevron-left"></i>
+                        </div>
+                        <div class="settings-item">
+                            <span>الإشعارات</span>
+                            <i class="fas fa-chevron-left"></i>
+                        </div>
+                        <div class="settings-item">
+                            <span>إدارة الموظفين</span>
+                            <i class="fas fa-chevron-left"></i>
+                        </div>
+                        <div class="settings-item">
+                            <span>المساعدة والدعم</span>
+                            <i class="fas fa-chevron-left"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- قسم التقاعد -->
+        <div class="category-section" id="retirementSection">
+            <!-- الرئيسية -->
+            <div class="nav-section retirement active" id="retirementHome">
+                <!-- شريط التحية -->
+                <div class="welcome-header retirement">
+                    <h2>مرحباً، أحمد!</h2>
+                    <p>رصيد التقاعد الحالي: ١٥٠٬٠٠٠ ر.س</p>
+                </div>
+
+                <div style="padding: 20px; text-align: center;">
+                    <div class="savings-display retirement">
+                        <div class="savings-amount retirement">٤٬٦٩٦ ر.س</div>
+                        <div class="savings-label">المبلغ المدخر هذا الشهر</div>
+                    </div>
+
+                    <div class="image-container retirement">
+                        🏦
+                    </div>
+
+                    <div class="progress-bar retirement">
+                        <div class="progress retirement" style="width: 45%;"></div>
+                    </div>
+                    <div style="margin: 10px 0;">استمر في بناء مستقبلك 🎯</div>
+                    <button class="water-btn retirement">تعزيز المدخرات 🏦</button>
+                </div>
+
+                <!-- محفظة التقاعد -->
+                <div class="wallet-section">
+                    <div style="font-weight: 600; margin-bottom: 15px; font-size: 18px;">محفظة التقاعد</div>
+                    <div class="wallet-card retirement">
+                        <div style="text-align: center;">رصيد المحفظة</div>
+                        <div class="wallet-balance">١٥٠٬٠٠٠ ر.س</div>
+                        <div class="wallet-actions">
+                            <div class="wallet-btn">
+                                <i class="fas fa-plus"></i>
+                                إيداع
+                            </div>
+                            <div class="wallet-btn">
+                                <i class="fas fa-chart-line"></i>
+                                استثمار
+                            </div>
+                            <div class="wallet-btn">
+                                <i class="fas fa-file-alt"></i>
+                                تقرير
+                            </div>
+                            <div class="wallet-btn">
+                                <i class="fas fa-cog"></i>
+                                إعدادات
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- مؤشر التقاعد -->
+                <div class="retirement-stats">
+                    <div class="stat-card">
+                        <div class="stat-number">١٥ سنة</div>
+                        <div class="stat-label">مدخراتك تكفيك</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">٨٥٪</div>
+                        <div class="stat-label">مؤشر الصحة المالية</div>
+                    </div>
+                </div>
+
+                <!-- الأهداف -->
+                <div class="goals-section">
+                    <div class="goals-title">
+                        <span>أهداف التقاعد</span>
+                        <button class="add-goal-btn retirement" onclick="showAddGoalModal('retirement')">
+                            <i class="fas fa-plus"></i>
+                            إضافة هدف
+                        </button>
+                    </div>
+                    <div id="retirementGoalsList">
+                        <div class="goal-card retirement">
+                            <div class="goal-name">التقاعد المبكر</div>
+                            <div class="goal-progress">
+                                <div class="goal-percentage retirement">70% محقق</div>
+                                <div class="goal-days">ينتهي بعد 1825 يوم</div>
+                            </div>
+                            <div class="goal-progress-bar">
+                                <div class="goal-progress-fill retirement" style="width: 70%;"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="goal-card retirement">
+                            <div class="goal-name">مدخرات الطوارئ</div>
+                            <div class="goal-progress">
+                                <div class="goal-percentage retirement">50% محقق</div>
+                                <div class="goal-days">ينتهي بعد 180 يوم</div>
+                            </div>
+                            <div class="goal-progress-bar">
+                                <div class="goal-progress-fill retirement" style="width: 50%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الاستثمار للتقاعد -->
+            <div class="nav-section retirement" id="retirementInvestment">
+                <div style="padding: 20px;">
+                    <h3>الاستثمار الآمن</h3>
+                    <div class="investment-options">
+                        <div class="investment-card">
+                            <div style="font-weight: 600; margin-bottom: 5px;">شهادات الإيداع</div>
+                            <div style="color: #2ecc71; font-weight: 600;">٥٪+ عائد</div>
+                            <div style="font-size: 12px; color: #7f8c8d; margin-top: 5px;">استثمار أمن ومنخفض المخاطر</div>
+                        </div>
+                        <div class="investment-card">
+                            <div style="font-weight: 600; margin-bottom: 5px;">الصندوق المتوازن</div>
+                            <div style="color: #2ecc71; font-weight: 600;">٧٪+ عائد</div>
+                            <div style="font-size: 12px; color: #7f8c8d; margin-top: 5px;">مزيج متوازن بين الأسهم والسندات</div>
+                        </div>
+                        <div class="investment-card">
+                            <div style="font-weight: 600; margin-bottom: 5px;">الصندوق العقاري</div>
+                            <div style="color: #2ecc71; font-weight: 600;">٨٪+ عائد</div>
+                            <div style="font-size: 12px; color: #7f8c8d; margin-top: 5px;">استثمار في العقارات مع عائد شهري</div>
+                        </div>
+                    </div>
+                    <button class="water-btn retirement" style="width: 100%; margin-top: 20px;">بدء خطة الاستثمار</button>
+                </div>
+            </div>
+
+            <!-- الميزانية للتقاعد -->
+            <div class="nav-section retirement" id="retirementBudget">
+                <div style="padding: 20px;">
+                    <h3>الميزانية الشهرية</h3>
+                    
+                    <!-- زر إضافة ميزانية جديدة -->
+                    <button class="add-budget-btn" onclick="showAddBudgetModal()">
+                        <i class="fas fa-plus"></i>
+                        إضافة ميزانية جديدة
+                    </button>
+                    
+                    <div class="budget-categories" id="budgetCategories">
+                        <div class="budget-category">
+                            <div style="display: flex; justify-content: space-between;">
+                                <span>الضروريات</span>
+                                <span>٤٬٤٠٠ / ٤٬٤٠٠ ر.س</span>
+                            </div>
+                            <div class="budget-progress">
+                                <div class="budget-progress-bar" style="width: 100%;"></div>
+                            </div>
+                        </div>
+                        <div class="budget-category">
+                            <div style="display: flex; justify-content: space-between;">
+                                <span>المعيشة</span>
+                                <span>١٬٢٠٠ / ٢٬٠٠٠ ر.س</span>
+                            </div>
+                            <div class="budget-progress">
+                                <div class="budget-progress-bar" style="width: 60%;"></div>
+                            </div>
+                        </div>
+                        <div class="budget-category">
+                            <div style="display: flex; justify-content: space-between;">
+                                <span>التوفير</span>
+                                <span>٨٠٠ / ٨٠٠ ر.س</span>
+                            </div>
+                            <div class="budget-progress">
+                                <div class="budget-progress-bar" style="width: 100%;"></div>
+                            </div>
+                        </div>
+                        <div class="budget-category">
+                            <div style="display: flex; justify-content: space-between;">
+                                <span>الترفيه</span>
+                                <span>٤٠٠ / ٨٠٠ ر.س</span>
+                            </div>
+                            <div class="budget-progress">
+                                <div class="budget-progress-bar" style="width: 50%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="background: #e8f5e8; padding: 15px; border-radius: 10px; margin-top: 15px;">
+                        <div style="font-weight: 600; color: #2ecc71;">نصيحة</div>
+                        <div style="font-size: 14px; margin-top: 5px;">يمكنك توفير 200 ريال إضافية بتقليل طلبات التوصيل</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- قسم المكافآت للتقاعد -->
+            <div class="nav-section retirement" id="retirementRewards">
+                <div class="rewards-section">
+                    <div class="rewards-title">مكافآت التقاعد</div>
+                    
+                    <div class="rewards-header">
+                        <div class="user-level retirement">المستوى: مخطط التقاعد</div>
+                        <div style="font-size: 14px; color: #7f8c8d;">٨٨ نقطة</div>
+                    </div>
+                    
+                    <div class="level-progress">
+                        <div class="level-title">تقدمك نحو المستوى التالي</div>
+                        <div class="level-bar">
+                            <div class="level-fill retirement" style="width: 88%;"></div>
+                        </div>
+                        <div class="level-info">
+                            <span>المستوى الحالي</span>
+                            <span>٨٨٪</span>
+                            <span>المستوى التالي</span>
+                        </div>
+                    </div>
+                    
+                    <div class="rewards-grid">
+                        <!-- مكافآت مكتسبة -->
+                        <div class="reward-card earned">
+                            <div class="reward-icon">💰</div>
+                            <div class="reward-name">المدخر الذكي</div>
+                            <div class="reward-desc">وفر أول 10,000 ريال</div>
+                            <div class="progress-info">مكتمل!</div>
+                        </div>
+                        
+                        <div class="reward-card earned">
+                            <div class="reward-icon">📅</div>
+                            <div class="reward-name">المنتظم</div>
+                            <div class="reward-desc">وفر لمدة 6 أشهر</div>
+                            <div class="progress-info">مكتمل!</div>
+                        </div>
+                        
+                        <!-- مكافآت قيد التقدم -->
+                        <div class="reward-card">
+                            <div class="reward-icon">🏦</div>
+                            <div class="reward-name">المستثمر الحكيم</div>
+                            <div class="reward-desc">استثمر 50,000 ريال</div>
+                            <div class="reward-progress">
+                                <div class="reward-progress-fill" style="width: 70%;"></div>
+                            </div>
+                            <div class="progress-info">٧٠٪ مكتمل</div>
+                        </div>
+                        
+                        <div class="reward-card">
+                            <div class="reward-icon">🎯</div>
+                            <div class="reward-name">صاحب الرؤية</div>
+                            <div class="reward-desc">حقق 5 أهداف تقاعد</div>
+                            <div class="reward-progress">
+                                <div class="reward-progress-fill" style="width: 60%;"></div>
+                            </div>
+                            <div class="progress-info">٣/٥ أهداف</div>
+                        </div>
+                        
+                        <!-- مكافآت مقفلة -->
+                        <div class="reward-card locked">
+                            <div class="reward-icon">👑</div>
+                            <div class="reward-name">ملك التقاعد</div>
+                            <div class="reward-desc">وفر مليون ريال</div>
+                            <div class="progress-info">غير مفتوح بعد</div>
+                        </div>
+                        
+                        <div class="reward-card locked">
+                            <div class="reward-icon">🚀</div>
+                            <div class="reward-name">المتقاعد المبكر</div>
+                            <div class="reward-desc">تقاعد قبل 10 سنوات</div>
+                            <div class="progress-info">غير مفتوح بعد</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ملف التقاعد الشخصي -->
+            <div class="nav-section retirement" id="retirementProfile">
+                <div class="profile-header">
+                    <div class="profile-avatar">أ</div>
+                    <div class="profile-name">أحمد محمد</div>
+                    <div class="profile-level">مستوى: مخطط التقاعد</div>
+                </div>
+                
+                <div class="profile-stats">
+                    <div class="profile-stat">
+                        <div class="profile-stat-number">٧</div>
+                        <div class="profile-stat-label">أهداف محققة</div>
+                    </div>
+                    <div class="profile-stat">
+                        <div class="profile-stat-number">٣</div>
+                        <div class="profile-stat-label">خطط استثمار</div>
+                    </div>
+                    <div class="profile-stat">
+                        <div class="profile-stat-number">٣٦</div>
+                        <div class="profile-stat-label">شهر ادخار</div>
+                    </div>
+                    <div class="profile-stat">
+                        <div class="profile-stat-number">٩٢٪</div>
+                        <div class="profile-stat-label">نسبة النجاح</div>
+                    </div>
+                </div>
+                
+                <div class="settings-section">
+                    <div class="settings-title">إعدادات التقاعد</div>
+                    <div class="settings-list">
+                        <div class="settings-item">
+                            <span>ربط الحسابات البنكية</span>
+                            <i class="fas fa-chevron-left"></i>
+                        </div>
+                        <div class="settings-item">
+                            <span>الإشعارات</span>
+                            <i class="fas fa-chevron-left"></i>
+                        </div>
+                        <div class="settings-item">
+                            <span>إدارة خطط التقاعد</span>
+                            <i class="fas fa-chevron-left"></i>
+                        </div>
+                        <div class="settings-item">
+                            <span>المساعدة والدعم</span>
+                            <i class="fas fa-chevron-left"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- شريط التنقل السفلي -->
+        <div class="bottom-nav" id="bottomNav">
+            <!-- سيتم ملؤه بالجافاسكريبت -->
+        </div>
+    </div>
+
+    <!-- زر المساعد الذكي العائم -->
+    <div class="ai-assistant-floating" onclick="toggleAIAssistant()">
+        <div class="assistant-icon">🤖</div>
+    </div>
+
+    <!-- نافذة المحادثة مع المساعد -->
+    <div class="ai-assistant-modal" id="aiAssistantModal">
+        <div class="assistant-header">
+            <div class="assistant-close" onclick="toggleAIAssistant()">
+                <i class="fas fa-times"></i>
+            </div>
+            <div class="assistant-title">المساعد الذكي - حصادك</div>
+        </div>
+        
+        <div class="assistant-messages" id="assistantMessages">
+            <div class="message assistant">
+                <div class="message-bubble">
+                    مرحباً! أنا مساعدك الذكي في حصادك. كيف يمكنني مساعدتك في شؤونك المالية اليوم؟
+                </div>
+            </div>
+        </div>
+        
+        <div class="quick-questions">
+            <div class="quick-title">أسئلة سريعة:</div>
+            <div class="quick-buttons">
+                <button class="quick-btn" onclick="askQuickQuestion('نصيحة للادخار')">نصيحة للادخار</button>
+                <button class="quick-btn" onclick="askQuickQuestion('تحليل مصاريفي')">تحليل مصاريفي</button>
+                <button class="quick-btn" onclick="askQuickQuestion('استثمارات مناسبة')">استثمارات مناسبة</button>
+            </div>
+        </div>
+        
+        <div class="assistant-input">
+            <div class="input-group">
+                <input type="text" class="message-input" id="messageInput" placeholder="اكتب سؤالك هنا..." onkeypress="handleKeyPress(event)">
+                <button class="send-button" onclick="sendMessage()">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة إضافة هدف جديد -->
+    <div class="modal-overlay" id="addGoalModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-title" id="modalTitle">إضافة هدف جديد</div>
+            <div class="form-group">
+                <label class="form-label">اسم الهدف</label>
+                <input type="text" class="form-input" id="goalName" placeholder="أدخل اسم الهدف">
+            </div>
+            <div class="form-group">
+                <label class="form-label">النسبة المئوية المتحققة</label>
+                <input type="number" class="form-input" id="goalPercentage" placeholder="أدخل النسبة المئوية" min="0" max="100">
+            </div>
+            <div class="form-group">
+                <label class="form-label">عدد الأيام المتبقية</label>
+                <input type="number" class="form-input" id="goalDays" placeholder="أدخل عدد الأيام">
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn cancel" onclick="hideAddGoalModal()">إلغاء</button>
+                <button class="modal-btn save" id="saveGoalBtn" onclick="saveNewGoal()">حفظ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة إضافة ميزانية جديدة -->
+    <div class="modal-overlay" id="addBudgetModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-title">إضافة ميزانية جديدة</div>
+            <div class="form-group">
+                <label class="form-label">اسم الفئة</label>
+                <input type="text" class="form-input" id="budgetName" placeholder="أدخل اسم الفئة">
+            </div>
+            <div class="form-group">
+                <label class="form-label">الميزانية المخصصة</label>
+                <input type="number" class="form-input" id="budgetAmount" placeholder="أدخل المبلغ بالريال">
+            </div>
+            <div class="form-group">
+                <label class="form-label">المبلغ المنفق</label>
+                <input type="number" class="form-input" id="spentAmount" placeholder="أدخل المبلغ المنفق">
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn cancel" onclick="hideAddBudgetModal()">إلغاء</button>
+                <button class="modal-btn save retirement" onclick="saveNewBudget()">حفظ</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // تعريف التنقل لكل فئة
+        const navigationConfig = {
+            individual: [
+                { id: 'individualHome', icon: '🏠', label: 'الرئيسية' },
+                { id: 'individualChallenge', icon: '👥', label: 'التحدي' },
+                { id: 'individualInvestment', icon: '📈', label: 'الاستثمار' },
+                { id: 'individualRewards', icon: '🏆', label: 'المكافآت' },
+                { id: 'individualProfile', icon: '👤', label: 'الملف' }
+            ],
+            business: [
+                { id: 'businessHome', icon: '🏠', label: 'الرئيسية' },
+                { id: 'businessInvestment', icon: '📈', label: 'الاستثمار' },
+                { id: 'businessSalaries', icon: '💰', label: 'الرواتب' },
+                { id: 'businessRewards', icon: '🏆', label: 'المكافآت' },
+                { id: 'businessProfile', icon: '👤', label: 'الملف' }
+            ],
+            retirement: [
+                { id: 'retirementHome', icon: '🏠', label: 'الرئيسية' },
+                { id: 'retirementInvestment', icon: '📈', label: 'الاستثمار' },
+                { id: 'retirementBudget', icon: '💰', label: 'الميزانية' },
+                { id: 'retirementRewards', icon: '🏆', label: 'المكافآت' },
+                { id: 'retirementProfile', icon: '👤', label: 'الملف' }
+            ]
+        };
+
+        let currentCategory = 'individual';
+        let currentNav = 'individualHome';
+        let currentGoalCategory = 'individual';
+
+        // تهيئة التطبيق
+        function initializeApp() {
+            switchCategory('individual');
+            updateNavigation('individual');
+        }
+
+        // تبديل بين الفئات
+        function switchCategory(category) {
+            currentCategory = category;
+            
+            // إخفاء جميع الأقسام
+            document.querySelectorAll('.category-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // إزالة النشاط من جميع أزرار الفئات
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // إظهار القسم المحدد
+            document.getElementById(category + 'Section').classList.add('active');
+            
+            // تفعيل زر الفئة المحدد
+            document.querySelector('.category-btn.' + category).classList.add('active');
+            
+            // تحديث التنقل
+            updateNavigation(category);
+        }
+
+        // تحديث شريط التنقل
+        function updateNavigation(category) {
+            const bottomNav = document.getElementById('bottomNav');
+            bottomNav.innerHTML = '';
+            
+            navigationConfig[category].forEach(navItem => {
+                const navElement = document.createElement('div');
+                navElement.className = `nav-item ${category} ${navItem.id === currentNav ? 'active' : ''}`;
+                navElement.onclick = () => switchNavSection(navItem.id);
+                
+                navElement.innerHTML = `
+                    <div class="nav-icon">${navItem.icon}</div>
+                    <div>${navItem.label}</div>
+                `;
+                
+                bottomNav.appendChild(navElement);
+            });
+        }
+
+        // تبديل بين أقسام التنقل
+        function switchNavSection(sectionId) {
+            currentNav = sectionId;
+            
+            // إخفاء جميع أقسام التنقل في الفئة الحالية
+            document.querySelectorAll(`.nav-section.${currentCategory}`).forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // إظهار القسم المحدد
+            document.getElementById(sectionId).classList.add('active');
+            
+            // تحديث التنقل
+            updateNavigation(currentCategory);
+        }
+
+        // خاصية الطي للأكورديون
+        function toggleAccordion(header) {
+            const accordion = header.parentElement;
+            const content = accordion.querySelector('.accordion-content');
+            const isActive = header.classList.contains('active');
+            
+            // إغلاق جميع الأكورديونات الأخرى
+            document.querySelectorAll('.accordion-header').forEach(h => {
+                h.classList.remove('active');
+            });
+            document.querySelectorAll('.accordion-content').forEach(c => {
+                c.classList.remove('active');
+            });
+            
+            // فتح/إغلاق الأكورديون الحالي
+            if (!isActive) {
+                header.classList.add('active');
+                content.classList.add('active');
+            }
+        }
+
+        // خاصية الطي لقسم الإنفاق
+        function toggleSpendingAccordion(header) {
+            const accordion = header.parentElement;
+            const content = accordion.querySelector('.spending-accordion-content');
+            const isActive = header.classList.contains('active');
+            
+            // فتح/إغلاق الأكورديون الحالي
+            if (!isActive) {
+                header.classList.add('active');
+                content.classList.add('active');
+            } else {
+                header.classList.remove('active');
+                content.classList.remove('active');
+            }
+        }
+
+        // خاصية الطي لوعاء الزكاة
+        function toggleZakatVesselAccordion(header) {
+            const accordion = header.parentElement;
+            const content = accordion.querySelector('.zakat-vessel-accordion-content');
+            const isActive = header.classList.contains('active');
+            
+            // فتح/إغلاق الأكورديون الحالي
+            if (!isActive) {
+                header.classList.add('active');
+                content.classList.add('active');
+            } else {
+                header.classList.remove('active');
+                content.classList.remove('active');
+            }
+        }
+
+        // خاصية الطي لحاسبة الزكاة
+        function toggleZakatCalculatorAccordion(header) {
+            const accordion = header.parentElement;
+            const content = accordion.querySelector('.zakat-calculator-accordion-content');
+            const isActive = header.classList.contains('active');
+            
+            // فتح/إغلاق الأكورديون الحالي
+            if (!isActive) {
+                header.classList.add('active');
+                content.classList.add('active');
+            } else {
+                header.classList.remove('active');
+                content.classList.remove('active');
+            }
+        }
+
+        // إظهار نافذة إضافة هدف جديد
+        function showAddGoalModal(category) {
+            currentGoalCategory = category;
+            const modal = document.getElementById('addGoalModal');
+            const saveBtn = document.getElementById('saveGoalBtn');
+            const modalTitle = document.getElementById('modalTitle');
+            
+            // إعادة تعيين الحقول
+            document.getElementById('goalName').value = '';
+            document.getElementById('goalPercentage').value = '';
+            document.getElementById('goalDays').value = '';
+            
+            // تغيير الألوان حسب الفئة
+            saveBtn.className = 'modal-btn save ' + category;
+            
+            // تغيير العنوان حسب الفئة
+            if (category === 'individual') {
+                modalTitle.textContent = 'إضافة هدف شخصي جديد';
+            } else if (category === 'business') {
+                modalTitle.textContent = 'إضافة هدف للشركة';
+            } else if (category === 'retirement') {
+                modalTitle.textContent = 'إضافة هدف للتقاعد';
+            }
+            
+            modal.style.display = 'flex';
+        }
+
+        // إخفاء نافذة إضافة هدف جديد
+        function hideAddGoalModal() {
+            const modal = document.getElementById('addGoalModal');
+            modal.style.display = 'none';
+        }
+
+        // حفظ الهدف الجديد
+        function saveNewGoal() {
+            const name = document.getElementById('goalName').value;
+            const percentage = document.getElementById('goalPercentage').value;
+            const days = document.getElementById('goalDays').value;
+            
+            if (!name || !percentage || !days) {
+                alert('يرجى ملء جميع الحقول');
+                return;
+            }
+            
+            const goalsList = document.getElementById(currentGoalCategory + 'GoalsList');
+            
+            const newGoal = document.createElement('div');
+            newGoal.className = `goal-card ${currentGoalCategory}`;
+            newGoal.innerHTML = `
+                <div class="goal-name">${name}</div>
+                <div class="goal-progress">
+                    <div class="goal-percentage ${currentGoalCategory}">${percentage}% محقق</div>
+                    <div class="goal-days">ينتهي بعد ${days} يوم</div>
+                </div>
+                <div class="goal-progress-bar">
+                    <div class="goal-progress-fill ${currentGoalCategory}" style="width: ${percentage}%;"></div>
+                </div>
+            `;
+            
+            goalsList.appendChild(newGoal);
+            hideAddGoalModal();
+            
+            // إظهار رسالة نجاح
+            alert('تم إضافة الهدف بنجاح!');
+        }
+
+        // إظهار نافذة إضافة ميزانية جديدة
+        function showAddBudgetModal() {
+            const modal = document.getElementById('addBudgetModal');
+            
+            // إعادة تعيين الحقول
+            document.getElementById('budgetName').value = '';
+            document.getElementById('budgetAmount').value = '';
+            document.getElementById('spentAmount').value = '';
+            
+            modal.style.display = 'flex';
+        }
+
+        // إخفاء نافذة إضافة ميزانية جديدة
+        function hideAddBudgetModal() {
+            const modal = document.getElementById('addBudgetModal');
+            modal.style.display = 'none';
+        }
+
+        // حفظ الميزانية الجديدة
+        function saveNewBudget() {
+            const name = document.getElementById('budgetName').value;
+            const budgetAmount = document.getElementById('budgetAmount').value;
+            const spentAmount = document.getElementById('spentAmount').value;
+            
+            if (!name || !budgetAmount || !spentAmount) {
+                alert('يرجى ملء جميع الحقول');
+                return;
+            }
+            
+            const budgetCategories = document.getElementById('budgetCategories');
+            const percentage = Math.min(100, Math.round((spentAmount / budgetAmount) * 100));
+            
+            const newBudget = document.createElement('div');
+            newBudget.className = 'budget-category';
+            newBudget.innerHTML = `
+                <div style="display: flex; justify-content: space-between;">
+                    <span>${name}</span>
+                    <span>${spentAmount} / ${budgetAmount} ر.س</span>
+                </div>
+                <div class="budget-progress">
+                    <div class="budget-progress-bar" style="width: ${percentage}%;"></div>
+                </div>
+            `;
+            
+            budgetCategories.appendChild(newBudget);
+            hideAddBudgetModal();
+            
+            // إظهار رسالة نجاح
+            alert('تم إضافة الميزانية بنجاح!');
+        }
+
+        // حساب الزكاة
+        function calculateZakat() {
+            const workingCapital = parseFloat(document.getElementById('workingCapital').value) || 0;
+            const annualProfit = parseFloat(document.getElementById('annualProfit').value) || 0;
+            const receivables = parseFloat(document.getElementById('receivables').value) || 0;
+            const debts = parseFloat(document.getElementById('debts').value) || 0;
+            
+            if (workingCapital === 0 && annualProfit === 0 && receivables === 0) {
+                alert('يرجى إدخال قيمة واحدة على الأقل لحساب الزكاة');
+                return;
+            }
+            
+            // حساب صافي الأصول الخاضعة للزكاة
+            const netZakatAssets = workingCapital + annualProfit + receivables - debts;
+            
+            if (netZakatAssets <= 0) {
+                alert('لا توجد زكاة مستحقة حيث أن صافي الأصول غير موجب');
+                return;
+            }
+            
+            // حساب الزكاة (2.5%)
+            const zakatAmount = netZakatAssets * 0.025;
+            
+            // عرض النتيجة
+            document.getElementById('zakatAmount').textContent = zakatAmount.toLocaleString('ar-SA') + ' ر.س';
+            document.getElementById('zakatResult').style.display = 'block';
+            
+            // تمرير لسفل لرؤية النتيجة
+            document.getElementById('zakatResult').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // توزيع الزكاة
+        function distributeZakat() {
+            if (confirm('هل تريد توزيع الزكاة البالغة ٢٬٥٠٠ ر.س؟')) {
+                alert('تم توزيع الزكاة بنجاح! سيتم إرسال الإشعارات للمستحقين.');
+            }
+        }
+
+        // عرض سجل الزكاة
+        function showZakatHistory() {
+            alert('عرض سجل الزكاة السابقة...');
+        }
+
+        // تأثير سقي النبتة
+        function waterPlant() {
+            const plantContainer = document.querySelector('.image-container.individual');
+            
+            // تأثير اهتزاز بسيط
+            plantContainer.style.transform = 'scale(1.1)';
+            setTimeout(() => {
+                plantContainer.style.transform = 'scale(1)';
+            }, 300);
+            
+            // زيادة التقدم
+            const progress = document.querySelector('.progress.individual');
+            let currentWidth = parseInt(progress.style.width);
+            if (currentWidth < 100) {
+                currentWidth += 5;
+                progress.style.width = currentWidth + '%';
+                
+                // تحديث النص
+                const progressText = document.querySelector('.image-container.individual + .progress-bar + div span');
+                progressText.textContent = currentWidth;
+                
+                // تحديث الرسالة
+                const message = document.querySelector('.image-container.individual + .progress-bar + div + div');
+                if (currentWidth >= 100) {
+                    message.textContent = 'مبروك! لقد حققت هدفك الشهري! 🎉';
+                } else if (currentWidth >= 90) {
+                    message.textContent = 'ممتاز! أنت على وشك تحقيق هدفك! 🔥';
+                } else if (currentWidth >= 75) {
+                    message.textContent = 'النبتة المتوسطة - أحسنت! 💪';
+                }
+            }
+        }
+
+        // دوال المساعد الذكي
+        function toggleAIAssistant() {
+            const modal = document.getElementById('aiAssistantModal');
+            modal.classList.toggle('active');
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+            
+            if (message) {
+                addMessage(message, 'user');
+                input.value = '';
+                
+                // محاكاة رد المساعد
+                setTimeout(() => {
+                    const response = generateAIResponse(message, currentCategory);
+                    addMessage(response, 'assistant');
+                }, 1000);
+            }
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function askQuickQuestion(question) {
+            addMessage(question, 'user');
+            
+            // محاكاة رد المساعد
+            setTimeout(() => {
+                const response = generateAIResponse(question, currentCategory);
+                addMessage(response, 'assistant');
+            }, 1000);
+        }
+
+        function addMessage(text, sender) {
+            const messagesContainer = document.getElementById('assistantMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            
+            const bubbleDiv = document.createElement('div');
+            bubbleDiv.className = 'message-bubble';
+            bubbleDiv.textContent = text;
+            
+            messageDiv.appendChild(bubbleDiv);
+            messagesContainer.appendChild(messageDiv);
+            
+            // التمرير للأسفل
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function generateAIResponse(question, category) {
+            const responses = {
+                individual: {
+                    'نصيحة للادخار': 'أنصحك بتخصيص 20% من دخلك للادخار، وابدأ بصندوق طوارئ يساوي 3-6 أشهر من مصاريفك الأساسية. 💰',
+                    'تحليل مصاريفي': 'بناءً على بياناتك، مصاريف الطعام أعلى من المعدل بنسبة 25%. تقدر توفر 300 ريال شهرياً بخطة طعام أذكى. 🍽️',
+                    'استثمارات مناسبة': 'للمبتدئين، أنصح بصناديق الاستثمار المتوازنة بعائد 5-7%. للمخاطرة المتوسطة، الأسهم العالمية بعائد 8-12%. 📈',
+                    'default': 'هذا سؤال ممتاز! بناءً على ملفك الشخصي، أنصحك بتخصيص 30% من دخلك للادخار و20% للاستثمار. يمكنك تحقيق هدف تركيا إذا زادت مدخراتك 15% الشهر الجاي! 🎯'
+                },
+                business: {
+                    'نصيحة للادخار': 'للشركات، أنصح بتخصيص 15% من الأرباح للاستثمار في التطوير، و10% للطوارئ. 💼',
+                    'تحليل مصاريفي': 'مصاريف التشغيل لديك ضمن المعدل الطبيعي. يمكنك توفير 10% بتقليل النفقات الإدارية غير الضرورية. 📊',
+                    'استثمارات مناسبة': 'لشركتك، أنصح بالاستثمار في التسويق الرقمي (عائد 15-20%) وتطوير المنتجات (عائد 25-30%). 🚀',
+                    'default': 'مبيعاتك في ازدياد! أنصحك تستثمر جزء من الأرباح في التوسع وفتح فرع جديد. نسبة الزكاة المحسوبة 2,500 ريال - تواصل مع الجمعيات الخيرية. 📈'
+                },
+                retirement: {
+                    'نصيحة للادخار': 'للتقاعد، أنصح بتخصيص 25% من دخلك للادخار طويل المدى في صناديق استثمار آمنة. 🏦',
+                    'تحليل مصاريفي': 'مصاريفك الحالية تسمح لك بالادخار 35% من دخلك. ممتاز! استمر على هذا النمط. 💪',
+                    'استثمارات مناسبة': 'للتقاعد، أنصح بالصناديق المتوازنة (7% عائد) والعقارية (8% عائد). تجنب المخاطر العالية. 🛡️',
+                    'default': 'مدخراتك ممتازة للتقاعد! إذا حافظت على هذا المعدل، تقدر تتقاعد بعد 12 سنة. أنصحك تحول 40% من محفظتك لصناديق استثمار آمنة. 🎯'
+                }
+            };
+            
+            return responses[category][question] || responses[category]['default'] || 'أحتاج إلى مزيد من المعلومات لتقديم النصيحة المناسبة. هل يمكنك توضيح سؤالك؟';
+        }
+
+        // تهيئة التطبيق
+        document.addEventListener('DOMContentLoaded', initializeApp);
+    </script>
+</body>
+</html>
